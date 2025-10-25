@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Chat App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h1>📝 Create Account</h1>
+    <p>Join the chat community</p>
+
+    <input id="username" placeholder="Choose a username" autocomplete="off">
+    <input id="password" type="password" placeholder="Choose a password">
+
+    <button id="registerBtn">Register</button>
+    <p class="link">Already have an account? <a href="login.html">Login here</a></p>
+
+    <p id="msg" class="message"></p>
+  </div>
+
+  <script>
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const msg = document.getElementById('msg');
+
+    document.getElementById('registerBtn').onclick = async () => {
+      msg.textContent = 'Registering...';
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ username: username.value.trim(), password: password.value.trim() })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        msg.textContent = '✅ Registered successfully! Redirecting...';
+        setTimeout(() => window.location.href = '/login.html', 1500);
+      } else {
+        msg.textContent = '❌ ' + (data.error || 'Registration failed');
+      }
+    };
+  </script>
+</body>
+</html>
